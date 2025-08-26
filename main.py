@@ -479,7 +479,7 @@ async def logadd(ctx, member: discord.Member, plan: str, renew: str, amount: flo
     if row and row["logs_channel"]:
         ch = ctx.guild.get_channel(row["logs_channel"])
         if ch:
-            await ch.send(f"?? Purchase logged: {member.mention} • {plan} • renew {renew} • {amount}")
+            await ch.send(f"?? Purchase logged: {member.mention} Â• {plan} Â• renew {renew} Â• {amount}")
     await ctx.send(f"? Logged purchase for {member.mention}")
 
 @bot.command()
@@ -490,7 +490,7 @@ async def logshow(ctx, user: discord.Member):
         return await ctx.send("No logs for this user.")
     lines = []
     for r in rows:
-        lines.append(f"#{r['id']} • {r['plan_name']} • renew {r['renew_date']} • ?{r['amount']}")
+        lines.append(f"#{r['id']} Â• {r['plan_name']} Â• renew {r['renew_date']} Â• ?{r['amount']}")
     # split if long
     for chunk_start in range(0, len(lines), 10):
         await ctx.send("\n".join(lines[chunk_start:chunk_start+10]))
@@ -555,7 +555,7 @@ async def shop(ctx):
         return await ctx.send("?? Shop is empty.")
     lines = []
     for r in items:
-        lines.append(f"<@&{r['role_id']}> • {r['role_name']} — {r['price']} coins • {r['duration_days']} days")
+        lines.append(f"<@&{r['role_id']}> Â• {r['role_name']} Â— {r['price']} coins Â• {r['duration_days']} days")
     await ctx.send("??? **Shop:**\n" + "\n".join(lines))
 
 @bot.command()
@@ -604,9 +604,9 @@ async def coinflip(ctx, guess: Optional[str]=None):
         return await ctx.send(f"?? It's **{result}**")
     if guess.lower() == result:
         add_coins(ctx.author.id, 10)
-        await ctx.send(f"?? You guessed **{guess}** — it's **{result}**. You win 10 coins!")
+        await ctx.send(f"?? You guessed **{guess}** Â— it's **{result}**. You win 10 coins!")
     else:
-        await ctx.send(f"?? You guessed **{guess}** — it's **{result}**. You lose.")
+        await ctx.send(f"?? You guessed **{guess}** Â— it's **{result}**. You lose.")
 
 @bot.command()
 async def guessnum(ctx, number: int):
@@ -844,7 +844,7 @@ def main():
             print("keep_alive started.")
         except Exception:
             pass
-    TOKEN = os.getenv("DISCORD_TOKEN") or ""
+    TOKEN = os.getenv("MTQwNzM1Mzk5OTE0MDg1MTc1Mg.G5clVf.rifW_eAt-aBpV5hgV7oFzcF3NjvYWBOJBkiavc") or ""
     if not TOKEN:
         print("Error: Set DISCORD_TOKEN environment variable.")
         return
@@ -852,3 +852,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
